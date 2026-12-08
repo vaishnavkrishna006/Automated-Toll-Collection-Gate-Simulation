@@ -14,12 +14,11 @@ An Arduino UNO-based virtual toll-gate project built and tested in Autodesk Tink
 | File | Description |
 |---|---|
 | [`toll-gate-3d-presentation.html`](./toll-gate-3d-presentation.html) | Interactive HTML 3D toll-gate presentation created by Anish. Open it in a modern browser. |
-| [`assets/circuit-diagram.png`](./assets/circuit-diagram.png) | PNG preview of the circuit diagram prepared by Vaishnav. |
 | [`assets/circuit-diagram.pdf`](./assets/circuit-diagram.pdf) | PDF copy of the circuit diagram. |
 
 ## Circuit diagram
 
-![Arduino UNO toll gate circuit diagram](./assets/circuit-diagram.png)
+[Open the circuit diagram PDF](./assets/circuit-diagram.pdf)
 
 ## Components and their functions
 
