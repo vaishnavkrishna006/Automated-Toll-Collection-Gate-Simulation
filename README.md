@@ -14,12 +14,47 @@ An Arduino UNO-based virtual toll-gate project built and tested in Autodesk Tink
 | File | Description |
 |---|---|
 | [`toll-gate-3d-presentation.html`](./toll-gate-3d-presentation.html) | Interactive HTML 3D toll-gate presentation created by Anish. Open it in a modern browser. |
+| [`automatice_toll_colloction1.ino`](./automatice_toll_colloction1.ino) | Arduino sketch containing the controller logic for vehicle arrival, simulated payment success/failure, servo gate operation, alerts, and collection/vehicle counters. |
 | [`automatice_toll_colloction1.ino`](./automatice_toll_colloction1.ino) | Arduino UNO source code for the toll-gate simulation, including payment-state handling, servo control, alerts, and collection/vehicle counters. |
 | [`assets/circuit-diagram.pdf`](./assets/circuit-diagram.pdf) | PDF copy of the circuit diagram. |
 
 ## Circuit diagram
 
 [Open the circuit diagram PDF](./assets/circuit-diagram.pdf)
+
+## Arduino source code description
+
+The Arduino sketch `automatice_toll_colloction1.ino` is the control program for the toll-gate circuit. It uses the `Servo.h` library to control the barrier and `LiquidCrystal.h` to display system messages on the 16×2 LCD.
+
+### Main program functions
+
+- **Initialization (`setup()`):** Configures the four push buttons with `INPUT_PULLUP`, sets the LEDs and buzzer as outputs, attaches the servo, initializes the LCD, and starts with the gate closed.
+- **Button detection (`buttonPressed()`):** Detects a new button press and applies a short 30 ms delay to reduce contact bounce.
+- **Waiting screen (`showWaitingScreen()`):** Displays that the system is waiting for a vehicle and the gate is closed.
+- **Collection summary (`showCollectionDetails()`):** Displays the accumulated simulated cash and number of vehicles that passed.
+
+### Three operating states
+
+1. **WAITING:** The system waits for the vehicle-arrival button (D2). When pressed, it displays the toll amount of ₹50 and moves to payment pending.
+2. **PAYMENT_PENDING:** The success button (D3) adds ₹50 to the simulated collection, turns on the green LED, and opens the servo gate to 90°. The failure button (D4) turns on the red LED and buzzer alert, then allows payment to be retried while the gate remains closed.
+3. **GATE_OPEN:** The departure button (D5) records a completed vehicle passage, closes the servo gate to 0°, turns off the status LEDs, displays the updated totals, and returns the system to WAITING.
+
+### Key pin mapping
+
+| Arduino pin | Function |
+|---|---|
+| D2 | Vehicle arrival button |
+| D3 | Payment success button |
+| D4 | Payment failure button |
+| D5 | Vehicle departure button |
+| D6 | Servo signal |
+| D7–D10 | LCD data pins |
+| D11 | LCD Enable |
+| D12 | LCD Register Select |
+| D13 | Buzzer |
+| A0 / A1 | Green / red LEDs |
+
+**Important:** Payment is simulated using push buttons. The sketch does not connect to a real payment gateway, RFID/NFC reader, bank, or UPI service. The counters are held in RAM and reset when the Arduino restarts.
 
 ## Components and their functions
 
