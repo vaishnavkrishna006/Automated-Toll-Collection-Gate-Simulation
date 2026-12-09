@@ -14,6 +14,7 @@ An Arduino UNO-based virtual toll-gate project built and tested in Autodesk Tink
 | File | Description |
 |---|---|
 | [`toll-gate-3d-presentation.html`](./toll-gate-3d-presentation.html) | Interactive HTML 3D toll-gate presentation created by Anish. Open it in a modern browser. |
+| [`automatice_toll_colloction1.ino`](./automatice_toll_colloction1.ino) | Arduino UNO source code for the toll-gate simulation, including payment-state handling, servo control, alerts, and collection/vehicle counters. |
 | [`assets/circuit-diagram.pdf`](./assets/circuit-diagram.pdf) | PDF copy of the circuit diagram. |
 
 ## Circuit diagram
